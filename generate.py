@@ -36,6 +36,17 @@ STATUS=sys.argv[8] if len(sys.argv) > 8 else ""
 # nightly for some KiCad would offer its users a release and move them to the
 # stable track.
 DEVELOPMENT_KEEP = 14
+# What an update must not delete: the user's settings, and the folder with their
+# corrections, part preferences and downloaded parts databases. KiCad deletes
+# the plugin's folder before it unpacks a new version, except for files matching
+# these regular expressions, which it searches for in paths like
+# /plugins/com_github_bouni_kicad-jlcpcb-tools/settings.json. For an update from
+# a repository it reads them only here, not from the metadata.json in the zip,
+# so keep them the same as in PCM/metadata.template.json of kicad-jlcpcb-tools.
+KEEP_ON_UPDATE = [
+    r"plugins/[^/]+/settings\.json$",
+    r"plugins/[^/]+/jlcpcb/",
+]
 
 # KiCad checks packages.json against its PCM schema, and one bad entry stops the
 # whole repository from loading, so refuse anything the schema would reject.
@@ -69,6 +80,7 @@ if KICAD_VERSION_MAX and version_tuple(KICAD_VERSION, 0) > version_tuple(KICAD_V
 
 with open("packages.json", "r+") as f:
     data = json.load(f)
+    data["packages"][0]["keep_on_update"] = KEEP_ON_UPDATE
     versions = data["packages"][0]["versions"]
     # An entry is matched by its version alone. Publishing two archives for one
     # version, such as a SWIG build and an IPC build for KiCad 11, will need a
