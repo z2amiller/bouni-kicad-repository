@@ -6,12 +6,12 @@
         },
         "name": "Bouni"
     },
-    "name": "Bouni's KiCad repository",
+    "name": "Keep-list test (z2amiller fork)",
     "packages": {
-        "sha256": "ff327efe34af6fcf2311e3c708c7afedb16e7fdcca578046626ac2475537cb17",
-        "update_time_utc": "2026-12-22 10:44:52",
-        "update_timestamp": 1797936292,
-        "url": "https://raw.githubusercontent.com/Bouni/bouni-kicad-repository/main/packages.json"
+        "sha256": "325d53d788a8638ea8e9b11efd2b3cbbe1da34fd306235f30d5c5cf5db8dd938",
+        "update_time_utc": "2026-12-22 18:46:44",
+        "update_timestamp": 1797994004,
+        "url": "https://raw.githubusercontent.com/z2amiller/bouni-kicad-repository/test/keep-list-feed/packages.json"
     },
     "resources": {
         "sha256": "7e035e43f934b74adc440889c0df06aa227dbd6febab162b245b72f2a80eb985",
